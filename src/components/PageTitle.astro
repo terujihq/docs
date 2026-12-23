@@ -1,0 +1,8 @@
+---
+const { entry, sidebar } = Astro.locals.starlightRoute
+const { title, description } = entry.data
+const group = sidebar.find((g) => g.type === 'group' && g.entries.some((page) => page.type === 'link' && page.isCurrent))
+---
+{group && <p class="group">{group.label}</p>}
+<h1 id="_top">{title}</h1>
+<p class="summary">{description}</p>

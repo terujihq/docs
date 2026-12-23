@@ -1,0 +1,124 @@
+/* The logo, its font and the blue are those of the landing page: src/styles/site.css in teruji-landing. */
+@font-face { font-family: "Gothic Expanded"; src: url(../fonts/gothic-expanded.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --page: #fff;
+  --ink: #17201c;
+  --soft: #5b6460;
+  --line: #e6e8e7;
+  --box: #f7f8f8;
+  --word: #f1f3f2;
+  --code: #fff;
+  --tint: #edf0fd;
+  --blue: #2f4fd6;
+  --blue-pressed: #2440b8;
+  --button: #2f4fd6;
+  --button-pressed: #2440b8;
+
+  --sl-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --sl-color-bg: var(--page);
+  --sl-color-bg-nav: var(--page);
+  --sl-color-bg-sidebar: var(--page);
+  --sl-color-bg-inline-code: var(--word);
+  --sl-color-black: var(--page);
+  --sl-color-white: var(--ink);
+  --sl-color-text: var(--ink);
+  --sl-color-text-accent: var(--blue);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--ink);
+  --sl-color-gray-3: var(--soft);
+  --sl-color-gray-4: var(--soft);
+  --sl-color-gray-5: var(--line);
+  --sl-color-gray-6: var(--word);
+  --sl-color-gray-7: var(--box);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline-shade: var(--line);
+  --sl-color-accent: var(--blue);
+  --sl-color-accent-high: var(--blue-pressed);
+  --sl-color-accent-low: var(--tint);
+
+  --sl-nav-height: 4rem;
+  --sl-nav-pad-x: 2rem;
+  --sl-sidebar-width: 18rem;
+  --sl-sidebar-pad-x: 2rem;
+  --sl-content-width: 48rem;
+  --sl-text-h1: 2.25rem;
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.25rem;
+  --sl-line-height: 1.65;
+}
+
+:root[data-theme="dark"] {
+  --page: #131615;
+  --ink: #e9edeb;
+  --soft: #a0a9a5;
+  --line: #2b312e;
+  --box: #1b1f1d;
+  --word: #262c29;
+  --code: #1b1f1d;
+  --tint: #1f2742;
+  --blue: #93a6ff;
+  --blue-pressed: #b9c5ff;
+}
+
+body { -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+
+/* Top bar */
+.mark { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font: 400 1.125rem/1 "Gothic Expanded", "Arial Black", sans-serif; text-decoration: none; }
+.mark svg { width: auto; height: 28px; }
+[data-theme="dark"] .mark path { fill: var(--blue); }
+.out { color: var(--soft); font-size: .875rem; text-decoration: none; }
+.out:hover { color: var(--ink); }
+.header .social-icons::after { display: none; }
+@media (min-width: 50rem) {
+  .header site-search button[data-open-modal] { max-width: 32rem; border-radius: 10px; color: var(--soft); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+}
+
+/* Pages on the left */
+.sidebar-pane { border: 0; }
+.sidebar-content { padding-top: 2rem; }
+.pages + .pages { margin-top: .75rem; }
+.pages h2 { margin-bottom: .375rem; color: var(--ink); font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.pages ul { padding: 0; list-style: none; }
+.pages a { display: block; padding: .375rem 0; color: var(--soft); font-size: .875rem; line-height: 1.4; text-decoration: none; }
+.pages a:hover { color: var(--ink); }
+.pages a[aria-current] { color: var(--blue); font-weight: 600; }
+
+/* This page, on the right */
+.right-sidebar { border: 0; }
+.right-sidebar-panel { padding-top: 2rem; }
+.right-sidebar-panel h2 { color: var(--soft); font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; }
+.right-sidebar-panel a { padding: .375rem 0; font-size: .875rem; line-height: 1.4; }
+
+/* The text */
+.content-panel + .content-panel { border: 0; padding-top: 0; }
+.group { color: var(--blue); font-size: .8125rem; font-weight: 500; }
+.sl-container > .group + h1 { margin-top: .5rem; }
+.content-panel h1 { font-size: var(--sl-text-h1); font-weight: 700; line-height: 1.2; letter-spacing: -.022em; text-wrap: balance; }
+.sl-container > h1 + .summary { margin-top: .75rem; color: var(--soft); font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; }
+.sl-markdown-content :is(h2, h3) { letter-spacing: -.015em; }
+.sl-markdown-content > * + h2 { margin-top: 2.75rem; }
+.sl-markdown-content > h2:first-child { margin-top: .75rem; }
+.sl-markdown-content a:not([class]) { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.sl-markdown-content a:not([class]):hover { color: var(--blue-pressed); }
+.sl-markdown-content table { display: table; width: 100%; font-size: .9375rem; }
+.sl-markdown-content :is(th, td) { vertical-align: top; }
+.sl-markdown-content blockquote { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--box); }
+.sl-markdown-content :not(pre) > code { border-radius: 5px; }
+.pagination-links a { border-radius: 10px; box-shadow: none; }
+
+/* A prompt is for reading as well as for copying, so it is set as text, with a button that nobody can miss. */
+.expressive-code pre[data-language="prompt"] { padding-bottom: 60px; }
+.expressive-code pre[data-language="prompt"] code { font: 400 1rem/1.6 var(--sl-font); }
+.expressive-code pre[data-language="prompt"] .code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.expressive-code pre[data-language="prompt"] + .copy { inset: auto auto 16px 16px; }
+.expressive-code pre[data-language="prompt"] + .copy button { min-width: 148px; height: 36px; padding: 0 14px; border-radius: 8px; background: var(--button); opacity: 1; }
+.expressive-code pre[data-language="prompt"] + .copy button:hover { background: var(--button-pressed); }
+.expressive-code pre[data-language="prompt"] + .copy button > div { display: none; }
+.expressive-code pre[data-language="prompt"] + .copy button::before { content: "Copy this prompt"; position: static; border: 0; color: #fff; font: 600 .875rem/1 var(--sl-font); opacity: 1; }
+.expressive-code pre[data-language="prompt"] + .copy button::after { display: none; }
+.expressive-code pre[data-language="prompt"] + .copy:has(.show) button::before { content: "Copied"; }
+/* The button says it to the eye, so this one is only for screen readers. */
+.expressive-code pre[data-language="prompt"] + .copy [aria-live] { position: absolute; clip-path: inset(50%); }
