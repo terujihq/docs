@@ -53,21 +53,28 @@
   --sl-line-height: 1.65;
 }
 
-:root[data-theme="dark"] {
-  --page: #131615;
-  --ink: #e9edeb;
-  --soft: #a0a9a5;
-  --line: #2b312e;
-  --box: #1b1f1d;
-  --word: #262c29;
-  --code: #1b1f1d;
-  --tint: #1f2742;
-  --blue: #93a6ff;
-  --blue-pressed: #b9c5ff;
-  --good: #7ed7a0;
-  --good-box: #1a3325;
-  --bad: #ff9d94;
-  --bad-box: #3a1f1d;
+/* Paper is white, so a dark page prints in the light colours, and its code in ink. */
+@media screen {
+  :root[data-theme="dark"] {
+    --page: #131615;
+    --ink: #e9edeb;
+    --soft: #a0a9a5;
+    --line: #2b312e;
+    --box: #1b1f1d;
+    --word: #262c29;
+    --code: #1b1f1d;
+    --tint: #1f2742;
+    --blue: #93a6ff;
+    --blue-pressed: #b9c5ff;
+    --good: #7ed7a0;
+    --good-box: #1a3325;
+    --bad: #ff9d94;
+    --bad-box: #3a1f1d;
+  }
+}
+@media print {
+  .page > .header { display: none; }
+  [data-theme="dark"] .expressive-code .ec-line span { color: var(--ink); }
 }
 
 body { -webkit-font-smoothing: antialiased; }
@@ -102,9 +109,8 @@ body { -webkit-font-smoothing: antialiased; }
 
 /* The text */
 .content-panel + .content-panel { border: 0; padding-top: 0; }
-.group { color: var(--blue); font-size: .8125rem; font-weight: 500; }
+.group { color: var(--soft); font-size: .8125rem; font-weight: 500; }
 .title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .5rem; }
-@media (max-width: 40rem) { .title { flex-direction: column; align-items: start; } }
 .content-panel h1 { font-size: var(--sl-text-h1); font-weight: 700; line-height: 1.2; letter-spacing: -.022em; text-wrap: balance; }
 .title + .summary { margin-top: .75rem; color: var(--soft); font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; }
 .sl-markdown-content :is(h2, h3) { letter-spacing: -.015em; }
@@ -114,9 +120,15 @@ body { -webkit-font-smoothing: antialiased; }
 .sl-markdown-content a:not([class]):hover { color: var(--blue-pressed); }
 .sl-markdown-content table { display: table; width: 100%; font-size: .9375rem; }
 .sl-markdown-content :is(th, td) { vertical-align: top; }
+.sl-markdown-content td:first-child code { white-space: nowrap; }
+@media (max-width: 22rem) { .sl-markdown-content td { overflow-wrap: anywhere; } }
 .sl-markdown-content blockquote { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--box); }
 .sl-markdown-content :not(pre) > code { border-radius: 5px; }
 .pagination-links a { border-radius: 10px; box-shadow: none; }
+.sl-link-button { border-radius: 10px; }
+
+.expressive-code pre[data-language="text"] + .copy { display: none; }
+.expressive-code pre[data-language="sh"] + .copy button { opacity: 1; }
 
 /* A prompt is for reading as well as for copying, so it is set as text, with a button that nobody can miss. */
 .expressive-code pre[data-language="prompt"] { padding-bottom: 60px; }

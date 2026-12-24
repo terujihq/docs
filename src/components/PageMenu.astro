@@ -67,5 +67,5 @@ const ask = encodeURIComponent(`Read ${new URL(file, Astro.site)}, so that I can
   li a { display: block; padding: .5rem .625rem; border-radius: 8px; color: var(--ink); text-decoration: none; }
   li a :global(svg) { display: inline; vertical-align: -2px; color: var(--soft); }
   small { display: block; color: var(--soft); font-size: .8125rem; font-weight: 400; }
-  @media (max-width: 40rem) { ul { right: auto; left: 0; } }
+  @media print, (max-width: 40rem) { .page-menu { display: none; } }
 </style>

@@ -13,41 +13,84 @@ A promise is one thing that your docs say and that a request to your app can sho
 
 > Only its author and editors can see a draft.
 
-One test for it lets Alice write a draft and Bob open it. Bob must get "not found". If Bob can read the draft, the promise is broken.
+One test for it lets Alice write a draft and Bob open it. Bob must get "not found". If Bob can read the draft, the promise is broken. This is the last step of that test, shortened:
 
-Every promise has its sentence from your docs, word for word, at least one test and at least two hidden tests. All of them together are your profile. Your coding agent writes it, and Teruji checks it.
+```yaml
+desc: Bob opens Alice's draft
+steps:
+  proof:
+    req:
+      /api/articles/{{ steps.a.res.body.article.slug }}:
+        get:
+          headers:
+            Authorization: Token {{ steps.bob.res.body.user.token }}
+    test: current.res.status == 404 && len(current.res.body.errors) >= 1
+```
 
-Nobody approves the promises on which your docs and your app agree before Teruji tests them. You can read them in `~/.teruji/<project>/promises`.
+Every promise has its sentence from your docs, word for word, at least one test and at least two hidden tests. All of them together are [your profile](/docs/step-by-step#what-is-in-your-profile). Your coding agent writes it, and Teruji checks it.
 
 ## Test
 
-Every test gets a new copy of your app, with a new database. The test sends requests and checks the answers. A test that fails runs again, to show whether it always fails or only sometimes.
+Every test gets a new copy of your app, with a new database. The test sends requests and checks the answers. A test has to pass 5 times, because some bugs show up only sometimes. A hidden test runs once. A test that fails runs again, to show whether it always fails.
+
+In a run that fixes, Teruji stops testing at the first failure and fixes that bug. Then every test has to pass on the fixed code, also those that passed before.
+
+When all these tests are done, every hidden test runs too. One that fails is a new bug, and a run that fixes tries to fix it too.
 
 ## Fix
 
-Claude, a model from Anthropic, gets the broken promise, what went wrong and a copy of your code. It can change only the folders with your app's code. It can also say that the promise looks wrong. Then your code stays as it is, and you decide.
+[The model](/docs/limits#where-your-code-goes) gets the broken promise, what went wrong and a copy of your code. It can change only the folders with your app's code. The rest of its copy is read-only.
+
+First it looks at your project's own tests. If one of them expects the wrong answer that Teruji found, your tests and your docs disagree. Then the model writes no fix, and the report names that test. If your docs are right, correct the test and run Teruji again. If your app is right, correct your docs and [update your profile](/docs/step-by-step#when-something-changes). The model also writes no fix if the promise contradicts another part of your docs. The report then says why.
 
 ## Revalidate
 
 Plain code decides whether a fix passes:
 
-1. The broken test fails on the old code. Otherwise, passing on the new code would prove nothing.
-2. The broken test passes on the new code, several times in a row.
+1. The failed test fails again on the old code. Otherwise, passing on the new code would prove nothing.
+2. The failed test passes on the new code, several times in a row.
 3. Every test that passed before passes again.
 4. The hidden tests of that promise pass.
 
-If the broken test still fails, or a test that passed before now fails, Claude is told why and can try twice more. If a hidden test fails, Teruji drops the fix.
+If the failed test still fails, or the fix breaks a test that passed before, the model is told why and can try twice more. If a hidden test fails, Teruji drops the fix. The model [doesn't see the hidden tests](#why-some-tests-are-hidden) while it writes a fix, so it isn't told why.
 
-Then a second Claude session reviews the fix. It can stop the fix, but it can't let a failed one through. [How a fix is proven](https://github.com/terujihq/teruji/blob/main/docs/proof.md)
+Next, Teruji checks the tests that prove the fix: the failed test and the hidden ones. It runs them again and changes your app's answers before the tests see them, for example the status code. Now they must fail. If one still passes, that test is at fault, because it proves nothing. Then Teruji keeps no fix for that bug, and the report names the test. Ask your agent to correct it, and run Teruji again.
 
-When no more fixes are left to try, every hidden test runs on the final code. A hidden test that fails now is a new bug.
+Last, a second session with the model reviews the fix. It can reject the fix, but it can't approve one that failed a check. If no fix gets through, the report says why, and the run goes on with the other tests. [How a fix is proven](https://github.com/terujihq/teruji/blob/main/docs/proof.md)
+
+Each fix that passes is one commit on the branch `stabilized`. Teruji doesn't run your project's own tests, so run them on that branch before you merge.
 
 ## Discover
 
-A fix can sit next to cases that no test covers. When the fixes are done, another Claude session looks for them around each fix, and suggests up to 5 new tests for each. Plain code tries each one. You choose which ones join, and the next run uses them.
+A fix can sit next to cases that no test covers. When the fixes are done, another session with the model looks for them around each fix, and suggests up to 5 new tests for each. Plain code tries each one. You choose which ones join, and the next run uses them.
 
 ## Why some tests are hidden
 
-Whoever knows every test can write code that passes those tests and nothing else. So the Claude session that writes a fix never sees the hidden tests. If a fix fails one, that session isn't told, and Teruji drops the fix.
+Whoever knows every test can write code that passes those tests and nothing else. So the session that writes a fix never sees the hidden tests. It works in a container that holds a copy of your code, what went wrong in the failed test, and its own notes. Your profile is not in it, so that session can't change a test. If a fix fails one, that session isn't told, and Teruji drops the fix. The session that suggests new tests does get the hidden tests of the promise that was fixed.
+
+They aren't hidden from you. You can read them all in your profile.
 
 Your own agent wrote the hidden tests, so it knows them. To fix a bug with your agent instead of Teruji, start a new session, which hasn't seen the hidden tests.
+
+## A fix from our own run
+
+We ran `teruji try --fix`. It plants a bug in our sample app that lets anyone read a draft. One test that failed was "Bob comments on Alice's draft". The model wrote this fix for it, which puts back the check that we took out:
+
+```diff
+ def get_visible(request, slug: str) -> Article:
+-    return get_or_404(Article.objects.all(), "article", slug=slug)
++    return get_or_404(Article.objects.visible_to(request.user), "article", slug=slug)
+```
+
+Teruji kept it after these checks:
+
+| Check | Result |
+|---|---|
+| The failed test fails again on the old code | 1 of 1 run failed |
+| The failed test passes on the new code | 5 of 5 runs passed |
+| Every other test passes on the new code | 114 of 114 passed |
+| The hidden tests of that promise pass | 6 of 6 passed |
+
+The second session had no objection. In the end, all 253 tests passed on the fixed code, and 138 of them are hidden tests. The run took 8 minutes and cost $0.83.
+
+The sample app is based on [realworld-django-ninja](https://github.com/c4ffein/realworld-django-ninja) by c4ffein, which has an MIT license. We added drafts and the editor role. `teruji try` puts that license beside the app, as `app.LICENSE`.

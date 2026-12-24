@@ -39,25 +39,25 @@ const arrow = '<path d="M3 20h32M28 13l7 7-7 7" />'
         <svg class="go right" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />
       </li>
       <li class="card">
-        <h4><a href="/docs/how-it-works#fix">Fix</a> <span>Claude</span></h4>
-        <p>Claude changes a copy of your code. It never sees the hidden tests.</p>
+        <h4><a href="/docs/how-it-works#fix">Fix</a> <span><a href="/docs/limits#where-your-code-goes">The model</a></span></h4>
+        <p>The model changes a copy of your code. It never sees the hidden tests.</p>
         <pre><del>- .all()</del><ins>+ .visible_to(request.user)</ins></pre>
         <svg class="go below" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />
       </li>
       <li class="card check">
-        <p class="again"><svg class="go up" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />If a test Claude can see fails, up to 2 more tries</p>
+        <p class="again"><svg class="go up" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />If a test the model can see fails, up to 2 more tries</p>
         <h4><a href="/docs/how-it-works#revalidate">Revalidate</a> <span>Plain code</span></h4>
         <ul role="list">
           <li>Bob gets “not found”</li>
           <li>What worked before still works</li>
           <li>The hidden tests pass</li>
-          <li>Then a second Claude session reviews it</li>
+          <li>Then a second session with the model reviews it</li>
         </ul>
         <svg class="go left" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />
       </li>
       <li class="card find">
-        <h4><a href="/docs/how-it-works#discover">Discover</a> <span>Claude and you</span></h4>
-        <p>Claude looks for cases next to the fix that no test covers.</p>
+        <h4><a href="/docs/how-it-works#discover">Discover</a> <span>The model and you</span></h4>
+        <p>The model looks for cases next to the fix that no test covers.</p>
         <p class="new">New tests</p>
         <p>You choose which ones join.</p>
         <p class="next"><svg class="go up" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />The next run uses them</p>
@@ -70,7 +70,7 @@ const arrow = '<path d="M3 20h32M28 13l7 7-7 7" />'
     <h3>After a run <span>You</span></h3>
     <p>Each fix is one commit on the branch <code>stabilized</code>. You read it, and merge it if you agree.</p>
   </section>
-  <figcaption>Test is free. Fix, Revalidate and Discover need an Anthropic API key, and cost money.</figcaption>
+  <figcaption>Test is free. Fix, Revalidate and Discover need an API key, and cost money.</figcaption>
 </figure>
 
 <style>
