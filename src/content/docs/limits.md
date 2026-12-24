@@ -37,6 +37,7 @@ The model writes the fixes, reviews them and suggests new tests. It doesn't run 
 | Your agent writes the profile | Your docs and code go to the company behind your agent, as always when you use it |
 | Find bugs | None of your code |
 | Fix, Revalidate and Discover | Your code and parts of your profile go to the model. The full list is below |
+| `teruji pull-request`, if you use it | The fixes, the broken promises, what was wrong and the model's explanation go to your project on GitHub, with your own login |
 
 Teruji sends nothing to us.
 

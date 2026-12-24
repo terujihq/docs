@@ -50,7 +50,7 @@ Teruji stops when the cost it has counted reaches your limit, here $5. Calls to 
 
 If you have no API key yet, Teruji tells you where to create one and where to save it.
 
-Each fix is one commit on the branch `stabilized` in your project. Read them with `git log -p main..stabilized`. If you agree, merge them with `git merge stabilized`.
+Each fix is one commit on the branch `stabilized` in your project. Read them with `git log -p main..stabilized`. If you agree, merge them with `git merge stabilized`, or [open a pull request](/docs/commands#open-a-pull-request).
 
 ## Try it on our sample app
 

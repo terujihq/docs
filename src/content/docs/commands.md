@@ -10,7 +10,9 @@ To see all options of a command, add `--help`.
 | Command | What it does |
 |---|---|
 | `teruji run` | Tests your app. With `--fix`, it also fixes what it can |
+| `teruji pull-request` | Opens a pull request on GitHub with the fixes of a run. Shows you the text first, and asks |
 | `teruji try` | Finds a planted bug in our sample app. With `--fix`, it also fixes the bug. Teruji stops that run when the cost it has counted reaches $2 |
+| `teruji --version` | Prints your version of Teruji. Add it when you report a bug |
 
 ## Options of `teruji run`
 
@@ -39,6 +41,20 @@ teruji --state ~/.teruji/my-api/runs run --resume <run> --max-usd 100
 | 2 | No test failed, but the run did not finish or could not start |
 
 Ctrl-C ends a run with 130. Teruji prints the report so far, with the command that continues the run, and removes its containers.
+
+## Open a pull request
+
+If your project is on GitHub, Teruji can open a pull request with the fixes of a run. It needs [`gh`](https://cli.github.com), GitHub's own command, signed in with your login:
+
+```sh
+teruji --state ~/.teruji/my-api/runs pull-request <run>
+```
+
+The page of the run has this command, ready to copy. Teruji shows you the text first, and asks. After your yes, it pushes the fixes as a new branch and opens the pull request. It pushes nothing else.
+
+With `--yes`, Teruji doesn't ask. Your agent should add `--yes` only after you have read the text and said yes. Teruji can't check that.
+
+If your project is public, everyone can read the pull request at once, while your app still has the bug. If that is a risk, merge the fixes yourself and deploy them first.
 
 ## The commands your agent uses
 

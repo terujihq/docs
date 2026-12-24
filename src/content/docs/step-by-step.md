@@ -62,7 +62,7 @@ Your profile is a folder of plain files in `~/.teruji/<project>`, outside your p
 
 `teruji run` tests your last commit, so commit your changes first. If your terminal can't find `teruji`, open a new terminal window.
 
-You get a report like this one. It is from our sample app, and shortened:
+At its start, the command prints an address. Open it in your browser to follow the run. At the end, you get a report like this one. It is from our sample app, and shortened:
 
 ```text
 2 promises are broken. 5 tests failed. This run only looked for bugs, so nothing was fixed.
@@ -84,17 +84,17 @@ From docs/api.md (editor-role). 1 test failed.
 - editor-role--update: status should be 404, but is 200
 ```
 
-Teruji also saves the report in `~/.teruji/<project>/runs/<run>/report.md`. A run that only looked for bugs ends with the command that also fixes them, ready to copy.
+Teruji also saves the report in `~/.teruji/<project>/runs/<run>/`, as `report.html` and `report.md`. A run that only looked for bugs ends with the command that also fixes them, ready to copy.
 
 To fix them, Teruji reads your API key from the file `~/.config/teruji/anthropic-key`. Save only the key in it.
 
-Each fix is one commit on the branch `stabilized`. It passed the tests again, and more that were hidden while it was written. Your `main` stays as it is until you merge, and Teruji pushes nothing.
+Each fix is one commit on the branch `stabilized`. The fixed app passed the tests, and also extra tests that [the model](/docs/limits#where-your-code-goes) didn't see when it wrote the fix. Your `main` stays as it is until you merge, and nothing is pushed unless you ask for it.
 
 The next run doesn't start if `stabilized` has fixes that aren't in the commit you test. So merge the branch first, or delete it if you squashed its commits or don't want them.
 
 ## After a run
 
-When a run has fixed a bug, [the model](/docs/limits#where-your-code-goes) also suggests [new tests around that fix](/docs/how-it-works#discover). Some questions can also wait for after the first run. To settle both, paste this in your agent, in your project. Write your project's name in place of `my-api`:
+When a run has fixed a bug, the model also suggests [new tests around that fix](/docs/how-it-works#discover). Some questions can also wait for after the first run. To settle both, paste this in your agent, in your project. Write your project's name in place of `my-api`:
 
 ```prompt
 My Teruji profile is in ~/.teruji/my-api. Run `teruji profile guide`, and do the part "After a run".
