@@ -42,7 +42,7 @@ Your agent asks at most 5 questions about places where your docs and your app di
 
 If you answer that the app is right, your docs are out of date there. Your answer is kept in your profile, so correct the docs yourself.
 
-A server error counts as a bug. So does a refused request that still changes data, unless your app does that on purpose, such as counting failed logins. Your agent doesn't ask you about either.
+A server error counts as a bug, and so does a request that your app doesn't answer within 30 seconds. A refused request that still changes data counts too, unless your app does that on purpose, such as counting failed logins. Your agent doesn't ask you about any of these.
 
 ## What is in your profile
 
