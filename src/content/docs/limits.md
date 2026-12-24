@@ -36,13 +36,22 @@ The model writes the fixes, reviews them and suggests new tests. It doesn't run 
 |---|---|
 | Your agent writes the profile | Your docs and code go to the company behind your agent, as always when you use it |
 | Find bugs | None of your code |
-| Fix, Revalidate and Discover | Your code and your promises with their tests go to the model, with the requests, answers, logs and test data of the failed test |
+| Fix, Revalidate and Discover | Your code and parts of your profile go to the model. The full list is below |
 
 Teruji sends nothing to us.
 
 Fixing sends your code to the company that runs the model, and you need an API key from there. Keys from other companies don't work, and a subscription to a chat app is not enough. `teruji run --help` names that company, and so does a run that found bugs without fixing them.
 
-When Teruji fixes a bug, the model can read every file in the commit that you test. It never gets the git history. If a password is in that commit, Teruji can send it too.
+In a run that fixes, the model can read:
+
+- Every file in the commit that you test, but not the git history
+- Your promises and their tests
+- All of `app.yaml` from your profile, also the environment variables for the tests and the logins of the test users
+- The requests, answers, logs and test data of each test that fails
+- The output when your app doesn't build or start with a fix
+- The answers that a fix changes in other tests
+
+If a password or a key is in one of these, Teruji can send it too. Everything in `app.yaml` can reach the model, so only made-up keys and passwords belong there. Your agent writes that file. If you find a real key in it, ask your agent to put a made-up one there. Your app has no internet in the tests.
 
 The session that writes a fix never gets the hidden tests. Keep your profile outside your project, as the guide does. If it is in that commit, the model can read the hidden tests too.
 
@@ -64,8 +73,8 @@ You can also set a monthly spend limit where you created your API key. When your
 ## What it does to your computer
 
 - Your app runs in Docker, with a new database and no internet.
-- Teruji doesn't touch your own database. It starts its own PostgreSQL in Docker.
 - Before that, Docker builds your app with internet access, like any `docker build`.
+- Teruji doesn't touch your own database. It starts its own PostgreSQL in Docker.
 - In your project, Teruji only adds the branch `stabilized`.
 - If `teruji` is missing, your agent installs it with `uv tool install`. If it is still not found, your agent runs `uv tool update-shell`, which adds a line to your shell's start file.
 - Teruji keeps its files in 3 folders. `~/.teruji` holds your profiles and their runs, `~/.config/teruji` your API key and `~/.cache/teruji` the rest.
@@ -75,4 +84,4 @@ To uninstall Teruji, delete these 3 folders, and run `uv tool uninstall teruji`.
 
 Saved runs hold full requests and answers, with the logins of the test users. Read them before you share them.
 
-Containers protect your computer less than a separate virtual machine. Don't use Teruji on code that you wouldn't run yourself. [Security](https://github.com/terujihq/teruji/blob/main/SECURITY.md)
+Containers protect your computer less than a separate virtual machine. Don't use Teruji on code that you wouldn't run yourself. If somebody else wrote the profile, only use it if you trust them. It says how your app is built and started. [Security](https://github.com/terujihq/teruji/blob/main/SECURITY.md)
