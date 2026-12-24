@@ -67,7 +67,7 @@ Teruji itself is free and open source.
 | Fix bugs | You pay for the model, with your own API key. Teruji stops a run when the cost it has counted reaches $50, or your own `--max-usd` |
 | `teruji try --fix` | Stops when the cost it has counted reaches $2. Ours cost $0.83 |
 
-On our sample app, fixing one bug cost less than $1. Teruji counts a call to the model when its answer ends, from the model's list prices. When the limit is reached, no new call starts, but calls that have already started still finish. So a run can cost more than its limit. A call that breaks off before its answer starts, or that is under way when you stop Teruji, is not counted. Your bill can then be higher than the cost that Teruji shows.
+On our sample app, fixing one bug cost less than $1. Teruji counts a call to the model when its answer ends, from the model's list prices. When the limit is reached, no new call starts, but calls that have already started still finish. So a run can cost more than its limit. A call that breaks off before its answer starts is not counted. One that is under way when you stop Teruji may not be counted either. Your bill can then be higher than the cost that Teruji shows.
 
 You can also set a monthly spend limit where you created your API key. When your usage reaches it, the model takes no more requests. We haven't tried that with Teruji yet.
 
