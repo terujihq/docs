@@ -44,14 +44,14 @@ Fixing sends your code to the company that runs the model, and you need an API k
 
 In a run that fixes, the model can read:
 
-- Every file in the commit that you test, but not the git history
+- Every file in the commit that you test, but not the git history or files such as `.env` and `.env.production`
 - Your promises and their tests
-- All of `app.yaml` from your profile, also the environment variables for the tests and the logins of the test users
+- The logins of the test users from your profile's `app.yaml`, and its other values if your app prints them
 - The requests, answers, logs and test data of each test that fails
 - The output when your app doesn't build or start with a fix
 - The answers that a fix changes in other tests
 
-If a password or a key is in one of these, Teruji can send it too. Everything in `app.yaml` can reach the model, so only made-up keys and passwords belong there. Your agent writes that file. If you find a real key in it, ask your agent to put a made-up one there. Your app has no internet in the tests.
+If a password or a key is in one of these, for example in `prod.env`, Teruji can send it too. Everything in `app.yaml` can reach the model, so only made-up keys and passwords belong there. Your agent writes that file. If you find a real key in it, ask your agent to put a made-up one there. Your app has no internet in the tests.
 
 The session that writes a fix never gets the hidden tests. Keep your profile outside your project, as the guide does. If it is in that commit, the model can read the hidden tests too.
 
