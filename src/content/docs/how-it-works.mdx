@@ -3,6 +3,10 @@ title: How it works
 description: What a promise is, and the four steps from a broken promise to a proven fix.
 ---
 
+import Loop from '../../components/Loop.astro'
+
+<Loop />
+
 ## A promise
 
 A promise is one thing that your docs say and that a request to your app can show. For example:
@@ -27,10 +31,12 @@ Claude, a model from Anthropic, gets the broken promise, what went wrong and a c
 
 Plain code decides whether a fix passes:
 
-1. The broken test fails on the old code.
+1. The broken test fails on the old code. Otherwise, passing on the new code would prove nothing.
 2. The broken test passes on the new code, several times in a row.
 3. Every test that passed before passes again.
 4. The hidden tests of that promise pass.
+
+If the broken test still fails, or a test that passed before now fails, Claude is told why and can try twice more. If a hidden test fails, Teruji drops the fix.
 
 Then a second Claude session reviews the fix. It can stop the fix, but it can't let a failed one through. [How a fix is proven](https://github.com/terujihq/teruji/blob/main/docs/proof.md)
 
@@ -44,4 +50,4 @@ A fix can sit next to cases that no test covers. When the fixes are done, anothe
 
 Whoever knows every test can write code that passes those tests and nothing else. So the Claude session that writes a fix never sees the hidden tests. If a fix fails one, that session isn't told, and Teruji drops the fix.
 
-Your own agent wrote the hidden tests, so it knows them. To fix a bug with your agent instead of Teruji, start a new session.
+Your own agent wrote the hidden tests, so it knows them. To fix a bug with your agent instead of Teruji, start a new session, which hasn't seen the hidden tests.

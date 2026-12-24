@@ -14,6 +14,10 @@
   --blue-pressed: #2440b8;
   --button: #2f4fd6;
   --button-pressed: #2440b8;
+  --good: #17663a;
+  --good-box: #e6f4ea;
+  --bad: #b42318;
+  --bad-box: #fdeceb;
 
   --sl-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   --sl-color-bg: var(--page);
@@ -60,6 +64,10 @@
   --tint: #1f2742;
   --blue: #93a6ff;
   --blue-pressed: #b9c5ff;
+  --good: #7ed7a0;
+  --good-box: #1a3325;
+  --bad: #ff9d94;
+  --bad-box: #3a1f1d;
 }
 
 body { -webkit-font-smoothing: antialiased; }
@@ -82,9 +90,9 @@ body { -webkit-font-smoothing: antialiased; }
 .pages + .pages { margin-top: .75rem; }
 .pages h2 { margin-bottom: .375rem; color: var(--ink); font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .pages ul { padding: 0; list-style: none; }
-.pages a { display: block; padding: .375rem 0; color: var(--soft); font-size: .875rem; line-height: 1.4; text-decoration: none; }
+.pages a { display: block; margin-inline: -.75rem; padding: .375rem .75rem; border-radius: 8px; color: var(--soft); font-size: .875rem; line-height: 1.4; text-decoration: none; }
 .pages a:hover { color: var(--ink); }
-.pages a[aria-current] { color: var(--blue); font-weight: 600; }
+.pages a[aria-current] { background: var(--tint); color: var(--blue); font-weight: 600; }
 
 /* This page, on the right */
 .right-sidebar { border: 0; }
@@ -95,9 +103,10 @@ body { -webkit-font-smoothing: antialiased; }
 /* The text */
 .content-panel + .content-panel { border: 0; padding-top: 0; }
 .group { color: var(--blue); font-size: .8125rem; font-weight: 500; }
-.sl-container > .group + h1 { margin-top: .5rem; }
+.title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .5rem; }
+@media (max-width: 40rem) { .title { flex-direction: column; align-items: start; } }
 .content-panel h1 { font-size: var(--sl-text-h1); font-weight: 700; line-height: 1.2; letter-spacing: -.022em; text-wrap: balance; }
-.sl-container > h1 + .summary { margin-top: .75rem; color: var(--soft); font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; }
+.title + .summary { margin-top: .75rem; color: var(--soft); font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; }
 .sl-markdown-content :is(h2, h3) { letter-spacing: -.015em; }
 .sl-markdown-content > * + h2 { margin-top: 2.75rem; }
 .sl-markdown-content > h2:first-child { margin-top: .75rem; }

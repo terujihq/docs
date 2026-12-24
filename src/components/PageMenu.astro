@@ -1,0 +1,71 @@
+---
+import { Icon } from '@astrojs/starlight/components'
+
+const { id } = Astro.props
+const file = `/docs/${id || 'index'}.md` // Starlight's name for the start page is empty
+const ask = encodeURIComponent(`Read ${new URL(file, Astro.site)}, so that I can ask you questions about it.`)
+---
+
+<div class="page-menu" data-pagefind-ignore>
+  <button type="button" class="copy-page" data-file={file}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" /><rect x="9" y="2.5" width="6" height="4" rx="1" /></svg>
+    <span aria-live="polite">Copy page</span>
+  </button>
+  <details>
+    <summary aria-label="More for this page"><Icon name="down-caret" size="1.125rem" /></summary>
+    <ul>
+      <li><a href={file} target="_blank">View as Markdown <Icon name="external" size=".875rem" /><small>This page as plain text</small></a></li>
+      <li><a href={`https://chatgpt.com/?q=${ask}`} target="_blank" rel="noopener">Open in ChatGPT <Icon name="external" size=".875rem" /><small>Ask questions about this page</small></a></li>
+      <li><a href={`https://claude.ai/new?q=${ask}`} target="_blank" rel="noopener">Open in Claude <Icon name="external" size=".875rem" /><small>Ask questions about this page</small></a></li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.copy-page')!
+  const says = button.querySelector('span')!
+  button.addEventListener('click', async () => {
+    const file = button.dataset.file!
+    // Safari copies only what it gets during the click, so it gets the promise and not the text.
+    const text = fetch(file).then(async (page) => {
+      if (!page.ok) throw new Error(`${file}: ${page.status}`)
+      return new Blob([await page.text()], { type: 'text/plain' })
+    })
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })])
+      says.textContent = 'Copied'
+    } catch {
+      says.textContent = 'Not copied'
+    }
+    setTimeout(() => (says.textContent = 'Copy page'), 2000)
+  })
+
+  const menu = document.querySelector<HTMLDetailsElement>('.page-menu details')!
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target as Node)) menu.open = false
+  })
+  menu.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) menu.open = false
+  })
+  menu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return
+    menu.open = false
+    menu.querySelector('summary')!.focus()
+  })
+</script>
+
+<style>
+  .page-menu { position: relative; display: flex; flex: none; border: 1px solid var(--line); border-radius: 10px; font-size: .875rem; font-weight: 500; }
+  .copy-page { display: flex; align-items: center; gap: .5rem; padding: 0 .75rem; border: 0; border-radius: 9px 0 0 9px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+  .copy-page span { min-width: 4.75rem; text-align: left; }
+  .copy-page svg { width: 1rem; fill: none; stroke: currentColor; stroke-width: 1.75; }
+  summary { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-left: 1px solid var(--line); border-radius: 0 9px 9px 0; color: var(--soft); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  :is(.copy-page, summary, li a):hover { background: var(--word); }
+  details[open] summary :global(svg) { rotate: 180deg; }
+  ul { position: absolute; z-index: 1; top: calc(100% + 6px); right: 0; width: 17rem; padding: .375rem; border: 1px solid var(--line); border-radius: 12px; background: var(--page); box-shadow: 0 8px 24px rgb(0 0 0 / .12); list-style: none; }
+  li a { display: block; padding: .5rem .625rem; border-radius: 8px; color: var(--ink); text-decoration: none; }
+  li a :global(svg) { display: inline; vertical-align: -2px; color: var(--soft); }
+  small { display: block; color: var(--soft); font-size: .8125rem; font-weight: 400; }
+  @media (max-width: 40rem) { ul { right: auto; left: 0; } }
+</style>

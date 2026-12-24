@@ -5,9 +5,9 @@ description: What works today, where your code goes, what a run can cost and wha
 
 ## What works today
 
-- Only API backends with PostgreSQL. Websites, mobile apps and command line tools don't work yet.
+- Only API backends with PostgreSQL. Websites, mobile apps and command line tools don't work yet. More is on the way.
 - No Redis, message queue or other service next to the app, unless the app can run without it.
-- Your app must take the address of its database as one setting, such as `DATABASE_URL`. One setting for the host and another for the password doesn't work yet.
+- Your app must read its database address from environment variables, such as `DATABASE_URL`, or `DB_HOST` and `DB_PASSWORD`. An address that is only in a config file doesn't work yet.
 - Any language should work, because Teruji talks to your app over HTTP. We've only tried Python.
 - We've only tried it on a Mac with Apple silicon and Colima.
 
@@ -15,9 +15,9 @@ Teruji tests what your docs say. If your docs say little, Teruji finds little.
 
 ## How well it works
 
-We measured it only on our own small app. It found and fixed 30 of the 40 bugs we planted, and made no wrong fix. On 30 copies with a harmless change, it raised no false alarm. Expect less on your app. [All results](https://github.com/terujihq/teruji/blob/main/exam/score.md)
+We measured it only on our own small app. It found 30 of the 40 bugs we planted and fixed all 30, with no wrong fix. On 30 copies with a harmless change, it raised no false alarm. Expect less on your app.
 
-(TO COME FROM ORCHESTRATOR: tonight's result.)
+Because of the 10 it missed, we added a [last search](/docs/how-it-works#revalidate): Teruji now also runs its hidden tests to look for bugs. We ran those 10 again, 3 times each. It found and fixed 7 of them in every run, with no wrong fix. This doesn't make it 37 of 40, because we built the search for these 10. We don't know yet how many other bugs it finds. [All results](https://github.com/terujihq/teruji/blob/main/exam/score.md)
 
 ## Where your code goes
 

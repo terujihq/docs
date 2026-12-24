@@ -3,14 +3,22 @@ title: Get started
 description: Let your coding agent prepare your project, find the broken promises with one command, and fix them.
 ---
 
-Your docs promise how your app behaves. Teruji tests those promises on a copy of your app, and fixes what's broken.
+Teruji makes your code keep its promises. Your docs promise how your app behaves. Teruji tests those promises on a copy of your app, and fixes what's broken. For example:
+
+| Your docs say | What the app did | After the fix |
+|---|---|---|
+| Only its author and editors can see a draft. | Another user opens it and reads it all. | Everyone else gets "not found" instead. |
+
+Each fix must pass the tests again before you see it, and then Teruji looks for new tests around it. [How it works](/docs/how-it-works)
+
+Finding bugs is free and sends your code nowhere. Fixing them sends your code to Anthropic, with your own API key. Each fix is a commit on a separate branch. Your `main` stays as it is until you merge.
 
 No project at hand? [Try it on our sample app](#try-it-on-our-sample-app).
 
 ## What you need
 
 - An API backend with PostgreSQL, in git, with docs that say how it should behave. [What works today](/docs/limits#what-works-today)
-- A Mac with [uv](https://docs.astral.sh/uv/), git and a running Docker. We haven't tried Linux yet.
+- A Mac with [uv](https://docs.astral.sh/uv/), git and a running Docker. We've only tried Apple silicon with Colima, and not Linux yet.
 - A coding agent, such as Claude Code.
 
 ## 1. Let your agent prepare your project
@@ -21,12 +29,12 @@ Open your project in your coding agent, and paste this:
 Write a Teruji profile for this project. Run `uvx --from git+https://github.com/terujihq/teruji teruji profile guide` and follow all of what it prints.
 ```
 
-Your agent installs Teruji, and then does these steps:
+Your agent runs that command. It prints how to install Teruji and what to do next. Then your agent does these steps:
 
 1. It checks that Teruji can test your project. If it can't, your agent tells you why and stops.
 2. It writes down what your docs promise, with tests for each promise. This is your profile. It stays in `~/.teruji/<project>`, and your project doesn't change.
 3. It runs the tests on a copy of your app.
-4. Where your docs and your app disagree, it asks you which one is right.
+4. Where your docs and your app disagree, it asks you which one is right. Where they agree, it doesn't ask, and nobody approves those promises before Teruji tests them.
 
 If your docs are long, your agent takes only the parts where the most is at stake, and tells you which ones. If no page says how your app must behave, it asks you one question: "What must your app never get wrong?"
 
@@ -64,7 +72,7 @@ You get a report of the broken promises and the tests that failed. Teruji also s
 Fixing needs an Anthropic API key and sends your code to Anthropic. There, Claude writes the fixes. [What is sent](/docs/limits#where-your-code-goes)
 
 1. Save an Anthropic API key in `~/.config/teruji/anthropic-key`. A Claude subscription is not enough.
-2. Run the same command without `--no-fix`. It stops at $50 or after 8 hours. To set a lower limit, add `--max-usd 5`.
+2. Run the same command without `--no-fix`. It stops at $50 or after 8 hours. To change the cost limit, add `--max-usd`, such as `--max-usd 5`.
 3. Read the fixes in your project:
 
    ```sh
@@ -81,7 +89,7 @@ Each fix is one commit on the branch `stabilized`. Your `main` stays as it is un
 
 ## After a run
 
-A run that fixes can also suggest new tests. Some questions can also wait for after the first run. To settle both, paste this in your agent, in your project:
+A run that fixes can also suggest new tests. This is the step [Discover](/docs/how-it-works#discover). Some questions can also wait for after the first run. To settle both, paste this in your agent, in your project:
 
 ```prompt
 My Teruji profile is in ~/.teruji/my-api. Run `teruji profile guide`, and do the part "After a run".

@@ -1,8 +1,13 @@
 ---
+import PageMenu from './PageMenu.astro'
+
 const { entry, sidebar } = Astro.locals.starlightRoute
 const { title, description } = entry.data
 const group = sidebar.find((g) => g.type === 'group' && g.entries.some((page) => page.type === 'link' && page.isCurrent))
 ---
 {group && <p class="group">{group.label}</p>}
-<h1 id="_top">{title}</h1>
+<div class="title">
+  <h1 id="_top">{title}</h1>
+  {group && <PageMenu id={entry.id} />}
+</div>
 <p class="summary">{description}</p>

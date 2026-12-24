@@ -22,7 +22,7 @@ To see all options of a command, add `--help`.
 | `--max-usd <dollars>` | Stops at this cost. 50 if not given |
 | `--max-hours <hours>` | Stops after this time. 8 if not given |
 
-A run that stopped at a limit can continue. Give the folder of your runs before the command, and a higher limit:
+A run that stopped at a limit can continue. Give the folder of your runs with `--state`, before `run`. `<run>` is the name of the run's folder there. The new limit is for the whole run, including what it already spent:
 
 ```sh
 teruji --state ~/.teruji/my-api/runs run --resume <run> --max-usd 100
@@ -32,4 +32,4 @@ teruji --state ~/.teruji/my-api/runs run --resume <run> --max-usd 100
 
 Your agent uses the commands under `teruji profile` to write and check your profile. You don't need to type them.
 
-`look` can stop because of a service, such as Redis. If your app can run without that service, tell your agent to add `--without redis`.
+The first check, `teruji profile look`, can stop because of a service, such as Redis. If your app can run without that service, tell your agent to add `--without redis`.

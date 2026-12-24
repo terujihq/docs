@@ -1,0 +1,141 @@
+---
+// The whole of Teruji in one picture. The tests and the changed line are real ones of the sample app.
+import { Icon } from '@astrojs/starlight/components'
+
+const arrow = '<path d="M3 20h32M28 13l7 7-7 7" />'
+---
+
+<p>This is all of Teruji, with one promise as the example:</p>
+
+<figure class="loop not-content">
+  <section>
+    <h3>Before you start <span>Your coding agent</span></h3>
+    <div class="row">
+      <div class="card">
+        <h4>Your docs</h4>
+        <div class="doc"><i></i><i></i><p><mark>“Only its author and editors can see a draft.”</mark></p><i></i><i></i><i></i></div>
+        <svg class="go right" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />
+      </div>
+      <div class="card">
+        <h4>Your profile</h4>
+        <dl>
+          <dt>Promise</dt><dd>That sentence, word for word</dd>
+          <dt>Test</dt><dd>Bob opens Alice’s draft</dd>
+          <dt><Icon name="padlock" size=".875rem" />Hidden tests</dt><dd>Bob publishes Alice’s draft, and others like it</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="note">Where your docs and your app disagree, your agent asks you which one is right.</p>
+  </section>
+  <svg class="go down" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />
+
+  <section class="run">
+    <h3>In every run <span>Teruji</span></h3>
+    <ol class="row" role="list">
+      <li class="card">
+        <h4><a href="/docs/how-it-works#test">Test</a> <span>Plain code</span></h4>
+        <p>Bob opens Alice’s draft in a copy of your app.</p>
+        <p class="answer">Bob can read it</p>
+        <svg class="go right" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />
+      </li>
+      <li class="card">
+        <h4><a href="/docs/how-it-works#fix">Fix</a> <span>Claude</span></h4>
+        <p>Claude changes a copy of your code. It never sees the hidden tests.</p>
+        <pre><del>- .all()</del><ins>+ .visible_to(request.user)</ins></pre>
+        <svg class="go below" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />
+      </li>
+      <li class="card check">
+        <p class="again"><svg class="go up" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />If a test Claude can see fails, up to 2 more tries</p>
+        <h4><a href="/docs/how-it-works#revalidate">Revalidate</a> <span>Plain code</span></h4>
+        <ul role="list">
+          <li>Bob gets “not found”</li>
+          <li>What worked before still works</li>
+          <li>The hidden tests pass</li>
+          <li>Then a second Claude session reviews it</li>
+        </ul>
+        <svg class="go left" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />
+      </li>
+      <li class="card find">
+        <h4><a href="/docs/how-it-works#discover">Discover</a> <span>Claude and you</span></h4>
+        <p>Claude looks for cases next to the fix that no test covers.</p>
+        <p class="new">New tests</p>
+        <p>You choose which ones join.</p>
+        <p class="next"><svg class="go up" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />The next run uses them</p>
+      </li>
+    </ol>
+  </section>
+  <svg class="go down" viewBox="0 0 40 40" aria-hidden="true" set:html={arrow} />
+
+  <section>
+    <h3>After a run <span>You</span></h3>
+    <p>Each fix is one commit on the branch <code>stabilized</code>. You read it, and merge it if you agree.</p>
+  </section>
+  <figcaption>Test is free. Fix, Revalidate and Discover need an Anthropic API key, and cost money.</figcaption>
+</figure>
+
+<style>
+  .loop { margin: 2rem 0 2.75rem; font-size: .875rem; line-height: 1.5; --gap: 56px; }
+  .loop :is(h3, h4, p, ol, ul, dl, dd) { margin: 0; padding: 0; list-style: none; }
+  section { padding: 1.25rem; border: 1px solid var(--line); border-radius: 14px; }
+  .run { border-color: transparent; background: var(--tint); }
+  h3 { display: flex; justify-content: space-between; gap: 1rem; color: var(--ink); font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  h3 span { color: var(--blue); }
+  h3 + * { margin-top: .875rem !important; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px var(--gap); counter-reset: step; }
+  .card { position: relative; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
+  h4 { display: flex; align-items: center; gap: .5rem; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.5; }
+  h4 + * { margin-top: .5rem !important; }
+  h4 + .doc { margin-top: .875rem !important; }
+  h4 a { color: inherit; text-decoration: none; }
+  h4 a:hover { color: var(--blue); }
+  h4 span { margin-left: auto; color: var(--soft); font-size: .8125rem; font-weight: 400; }
+  .row > li > h4::before { counter-increment: step; content: counter(step); flex: none; width: 1.5rem; border-radius: 50%; background: var(--button); color: #fff; font-size: .8125rem; line-height: 1.5rem; text-align: center; }
+  .doc { display: grid; gap: .625rem; }
+  .doc i { height: .5rem; border-radius: 4px; background: var(--word); }
+  .doc i:is(:nth-child(2), :last-child) { width: 60%; }
+  .doc p { margin-block: .25rem; font-size: 1rem; }
+  mark { padding: .125rem .25rem; margin-inline: -.25rem; border-radius: 4px; background: var(--tint); box-decoration-break: clone; -webkit-box-decoration-break: clone; color: var(--ink); }
+  .note { margin-top: .875rem !important; color: var(--soft); }
+  dl { display: grid; gap: .5rem; }
+  dt { color: var(--soft); font-size: .8125rem; }
+  dd { margin-top: -.5rem !important; }
+  dt :global(svg) { display: inline; margin-right: .25rem; vertical-align: -2px; }
+  .loop :is(.answer, .new) { width: fit-content; margin-block: .625rem 0; padding: .1875rem .625rem; border-radius: 6px; }
+  .answer { background: var(--bad-box); color: var(--bad); }
+  .answer::before { content: "✕" / ""; margin-right: .5rem; }
+  .loop .new { margin-block: .625rem; border: 1px dashed var(--blue); color: var(--blue); }
+  .new::before { content: "+" / ""; margin-right: .5rem; }
+  pre { display: grid; margin: .625rem 0 0; overflow: hidden; border-radius: 6px; font: .8125rem/1.4 var(--sl-font-mono, ui-monospace, monospace); }
+  pre > * { padding: .1875rem .625rem; text-decoration: none; }
+  del { background: var(--bad-box); color: var(--bad); }
+  ins { background: var(--good-box); color: var(--good); }
+  ul li { position: relative; padding-left: 1.375rem; }
+  ul li + li { margin-top: .25rem; }
+  ul li::before { content: "✓" / ""; position: absolute; left: 0; color: var(--good); font-weight: 700; }
+
+  .go { display: block; width: 40px; height: 40px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card > .go { position: absolute; }
+  .right { right: -49px; top: calc(50% - 20px); }
+  .left { left: -49px; top: calc(50% - 20px); rotate: 180deg; }
+  .down { margin: 6px auto; rotate: 90deg; }
+  .below { bottom: -53px; left: 0; rotate: 90deg; }
+  .up { flex: none; rotate: -90deg; }
+  :is(.again, .next) { position: absolute; display: flex; align-items: center; color: var(--soft); font-size: .8125rem; line-height: 1.3; }
+  .again { top: -53px; left: 48px; right: 0; height: 40px; }
+  .next { top: -53px; left: 0; height: 40px; margin: 0 !important; }
+  .check { grid-area: 2 / 2; }
+  .find { grid-area: 2 / 1; }
+  figcaption { margin-top: .875rem; color: var(--soft); text-align: center; }
+
+  @media (max-width: 40rem) {
+    section { padding: 1rem; }
+    .row { grid-template-columns: 1fr; gap: 52px; }
+    .check, .find { grid-area: auto; }
+    .right, .left { inset: auto auto -47px 0; rotate: 90deg; }
+    .below { bottom: -47px; }
+    .again { top: -47px; }
+    .next { inset: auto auto -47px 0; }
+    .next .go { rotate: -90deg; }
+    .find { margin-bottom: 44px; }
+  }
+</style>
