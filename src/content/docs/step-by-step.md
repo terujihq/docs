@@ -25,7 +25,7 @@ Good to know:
 - If no page says how your app must behave, your agent asks you one question: "What must your app never get wrong?"
 - Where your docs and your app agree, your agent doesn't ask. So read those promises yourself before you trust them. They are in `~/.teruji/<project>/promises`.
 - Your app runs from your project's Dockerfile. If there is none, or if it needs files that aren't in the repository, your agent writes one into your profile.
-- If your agent works in a sandbox, let it use the network, Docker, `~/.teruji` and `~/.cache/teruji`.
+- If your agent works in a sandbox, let it use the network, Docker, `~/.teruji`, `~/.cache/teruji` and `~/.local/share/teruji`.
 
 ## What it asks you
 

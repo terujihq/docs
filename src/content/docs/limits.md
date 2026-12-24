@@ -77,10 +77,14 @@ You can also set a monthly spend limit where you created your API key. When your
 - Teruji doesn't touch your own database. It starts its own PostgreSQL in Docker.
 - In your project, Teruji only adds the branch `stabilized`.
 - If `teruji` is missing, your agent installs it with `uv tool install`. If it is still not found, your agent runs `uv tool update-shell`, which adds a line to your shell's start file.
-- Teruji keeps its files in 3 folders. `~/.teruji` holds your profiles and their runs, `~/.config/teruji` your API key and `~/.cache/teruji` the rest.
+- Teruji keeps its files in 4 folders:
+  - `~/.teruji`: your profiles, with the reports and files of their runs
+  - `~/.local/share/teruji`: the results of your runs
+  - `~/.config/teruji`: your API key
+  - `~/.cache/teruji`: the rest
 - Docker keeps the images it downloaded.
 
-To uninstall Teruji, delete these 3 folders, and run `uv tool uninstall teruji`. This also deletes your profiles, your reports and your API key.
+To uninstall Teruji, delete these 4 folders, and run `uv tool uninstall teruji`. This also deletes your profiles, your reports and your API key.
 
 Saved runs hold full requests and answers, with the logins of the test users. Read them before you share them.
 
