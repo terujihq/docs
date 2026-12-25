@@ -68,7 +68,7 @@ At its start, the command prints an address. Open it in your browser to follow t
 2 promises are broken. 5 tests failed. This run only looked for bugs, so nothing was fixed.
 One mistake in the code can make several tests fail.
 
-## Not fixed: Only its author and editors can see a draft. For anyone else, every request about it returns 404.
+## Broken: Only its author and editors can see a draft. For anyone else, every request about it returns 404.
 
 From docs/api.md (draft-private). 4 tests failed.
 
@@ -77,7 +77,7 @@ From docs/api.md (draft-private). 4 tests failed.
 - draft-private--comment: status should be 404, but is 409
 - draft-private--update: status should be 404, but is 403
 
-## Not fixed: An editor is a user with the editor role. The role cannot be gained through the API.
+## Broken: An editor is a user with the editor role. The role cannot be gained through the API.
 
 From docs/api.md (editor-role). 1 test failed.
 
